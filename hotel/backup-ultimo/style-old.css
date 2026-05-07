@@ -1,0 +1,222 @@
+/* =========================================
+   1. BASE Y RESET
+   ========================================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: gainsboro;
+    margin: 0;
+    padding-bottom: 80px;
+    text-align: center;
+    color: #333;
+}
+
+* { box-sizing: border-box; }
+
+/* =========================================
+   2. HEADER
+   ========================================= */
+header {
+    background: white;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: sticky; top: 0; z-index: 100;
+    border-radius:20px
+}
+
+header h1 { margin: 0; font-size: 1.5rem; color: #37474F; }
+
+.admin-switch {
+    font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    background: #E3F2FD; padding: 8px 15px; border-radius: 20px;
+    border: 1px solid #2196F3; color: #1565C0; user-select: none; transition: 0.2s;
+}
+.admin-switch:hover { background: #BBDEFB; }
+
+/* =========================================
+   3. PANEL ADMIN (DIVIDIDO)
+   ========================================= */
+#admin-panel {
+    display: none; /* Se activa con JS */
+    max-width: 1100px; margin: 30px auto; gap: 20px;
+    align-items: flex-start; justify-content: center; padding: 20px 20px;
+    background:white;
+    border-radius:20px
+}
+
+/* IZQUIERDA: Formulario */
+.room-form-section {
+    flex: 2; background: white; padding: 25px; border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 4px solid #4CAF50; text-align: left;
+}
+
+/* DERECHA: Gestor de Precios */
+.price-manager-section {
+    flex: 1; background: #263238; color: white; padding: 25px;
+    border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); text-align: left; min-width: 300px;
+}
+
+h3 { margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; font-size: 1.1em; color: #444; }
+.dark-title { color: #81D4FA; border-color: #546E7A; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.full-row { grid-column: span 2; }
+
+label { display: block; font-size: 0.85em; font-weight: bold; margin-bottom: 5px; color: #555; }
+.dark-label { color: #B0BEC5; }
+
+input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; outline: none; }
+input:focus { border-color: #2196F3; }
+
+/* Inputs oscuros */
+.input-dark { background: #37474F; border: 1px solid #546E7A; color: white; }
+.input-dark::placeholder { color: #90A4AE; }
+
+/* Tabla de Precios Visual */
+.price-list-container {
+    background: #303f46; border: 1px solid #546E7A; border-radius: 5px;
+    padding: 5px; margin-top: 10px; max-height: 150px; overflow-y: auto;
+}
+.price-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px; border-bottom: 1px solid #455A64; font-size: 0.9em;
+}
+.price-val { color: #81D4FA; font-weight: bold; }
+.btn-del-price { color: #EF5350; cursor: pointer; font-weight: bold; padding: 0 5px; }
+
+.add-price-row { display: flex; gap: 5px; margin-top: 5px; }
+.btn-add-price { background: #81D4FA; border: none; font-weight: bold; cursor: pointer; border-radius: 4px; width: 40px; }
+
+.action-bar { margin-top: 20px; display: flex; gap: 10px; }
+button.action-btn { flex: 1; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; color: white; transition: 0.2s; }
+button.action-btn:active { transform: translateY(2px); }
+
+/* =========================================
+   4. MAPA Y TARJETAS (ESTILO RETRO)
+   ========================================= */
+#hotel-map {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 20px;
+    max-width: 1200px; margin: 40px auto; padding: 0 20px;
+}
+
+.room {
+    background: white; width: 170px; padding: 15px; border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08); cursor: pointer; position: relative;
+    border-bottom: 6px solid #ccc; transition: transform 0.2s;
+}
+.room:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+.room h2 { margin: 5px 0; font-size: 2.2em; color: #444; }
+
+/* Estados */
+.available { border-bottom-color: #4CAF50; }
+
+/* ESTILO OCUPADA (ROSA Y ROJO) */
+.room.occupied {
+    background-color: #FFF0F0; /* Rosa suave */
+    border: 1px solid #ffcdd2;
+    border-bottom: 6px solid #E57373; /* Rojo coral */
+}
+
+/* CAJA DE DATOS DEL CLIENTE (Amarilla) */
+.client-card-box {
+    background-color: #FFF8E1;
+    border: 1px solid #FFE0B2;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 10px;
+    text-align: left;
+}
+.client-card-row { margin-bottom: 4px; line-height: 1.4; font-size: 0.9em; }
+.icon-c { margin-right: 4px; font-size: 1.1em; }
+.lbl-client { color: #C62828; font-weight: 800; margin-right: 3px; }
+.val-client { color: #B71C1C; font-weight: 500; }
+.lbl-dni { color: #E65100; font-weight: 800; margin-right: 3px; }
+.val-dni { color: #E65100; font-weight: bold; }
+
+/* Tag Viajante */
+.tag-viajante {
+    display: inline-block; background-color: #7B1FA2; color: white;
+    font-size: 0.7em; font-weight: bold; padding: 2px 5px;
+    border-radius: 4px; margin-left: 5px; vertical-align: middle; text-transform: uppercase;
+}
+
+/* Botones flotantes */
+.card-controls { position: absolute; top: 5px; right: 5px; display: none; gap: 3px; }
+.btn-mini { padding: 4px 8px; border: none; border-radius: 3px; cursor: pointer; font-size: 11px; color: white; box-shadow: 0 2px 2px rgba(0,0,0,0.2); }
+
+/* =========================================
+   5. MODAL (FACTURA Y RESERVA)
+   ========================================= */
+#modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); display: none;
+    justify-content: center; align-items: center; z-index: 1000;
+    backdrop-filter: blur(3px);
+}
+.modal-content {
+    background: white; padding: 30px; border-radius: 12px;
+    width: 420px; text-align: left; box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    max-height: 90vh; overflow-y: auto;
+}
+.hidden { display: none; }
+
+/* Caja de Descuento */
+.discount-box {
+    flex: 1.2; background: #f9f9f9; padding: 8px;
+    border-radius: 5px; border: 1px solid #e0e0e0;
+}
+
+button.main-btn {
+    width: 100%; padding: 12px; margin-top: 15px; border: none;
+    border-radius: 5px; color: white; font-weight: bold; cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   6. LOADER (SPINNER)
+   ========================================= */
+#full-screen-loader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    z-index: 9999; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; transition: opacity 0.3s;
+}
+.spinner {
+    width: 50px; height: 50px; border-radius: 50%; position: relative;
+    animation: rotate 1s linear infinite;
+}
+.spinner::before, .spinner::after {
+    content: ""; box-sizing: border-box; position: absolute; inset: 0px;
+    border-radius: 50%; border: 5px solid transparent; animation: prixClipFix 2s linear infinite;
+}
+.spinner::before { border-color: #2196F3; z-index: 1; }
+.spinner::after { border-color: #FF9800; animation: prixClipFix 2s linear infinite reverse; transform: rotate(90deg); }
+#loader-text { margin-top: 15px; font-weight: 600; color: #555; letter-spacing: 1px; }
+
+@keyframes rotate { 0% {transform: rotate(0deg)} 100% {transform: rotate(360deg)} }
+@keyframes prixClipFix {
+    0% {clip-path:polygon(50% 50%,0 0,0 0,0 0,0 0,0 0)}
+    50% {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,100% 100%,100% 100%)}
+    100% {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 0)}
+}
+
+/* =========================================
+   7. RESPONSIVE (MÓVIL)
+   ========================================= */
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 10px; padding: 10px; }
+    #admin-panel { flex-direction: column; align-items: center; }
+    .room-form-section, .price-manager-section { width: 100%; min-width: auto; }
+    .form-grid { grid-template-columns: 1fr; }
+    .full-row { grid-column: span 1; }
+    .action-bar { flex-direction: column; }
+    
+    #hotel-map { padding: 0 10px; justify-content: center; }
+    .room { width: 46%; min-width: 140px; margin-bottom: 10px; }
+    
+    .modal-content { width: 95%; padding: 20px; }
+}

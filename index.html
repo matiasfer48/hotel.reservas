@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header>
+        <h1>🏨 Hotel</h1>
+        <div style="display: flex;align-items: start;">
+
+            <label class="admin-switch">
+                <input type="checkbox" id="admin-mode-check" onchange="toggleAdminMode()"> 
+                <span>🛠️ Modo Admin</span>
+            </label>
+            <button onclick="logout()" style="background:#D32F2F; border:none; color:white; padding:5px 10px; border-radius:4px; margin-left:15px; cursor:pointer;">
+        Cerrar Sesión
+        </div>
+</button>
+    </header>
+
+    <div id="admin-panel">
+        <h3>Administrar Habitación</h3>
+        <input type="hidden" id="original-num-edit">
+        
+        <div class="form-grid">
+            <div>
+                <label>Número</label>
+                <input type="number" id="room-num" placeholder="Ej: 101">
+            </div>
+            
+            <div>
+                <label>Tipo</label>
+                <select id="room-type">
+                    <option value="Simple">Simple</option>
+                    <option value="Doble">Doble</option>
+                    <option value="Triple">Triple</option>
+                    <option value="Cuadruple">Cuadruple</option>
+                    <option value="Matrimonial">Matrimonial</option>
+                    <option value="Suite">Suite</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Precio x Noche ($)</label>
+                <input type="number" id="room-price" placeholder="Ej: 25000">
+            </div>
+
+            <div class="full-row">
+                <label>Descripción Camas</label>
+                <input type="text" id="room-beds" placeholder="Ej: 1 Matri + 1 Simple">
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <button id="btn-create" class="action-btn btn-green" onclick="createRoom()">+ Crear Habitación</button>
+            <button id="btn-update" class="action-btn btn-orange" style="display:none;" onclick="saveEditRoom()">💾 Guardar Cambios</button>
+            <button id="btn-cancel" class="action-btn btn-gray" style="display:none;" onclick="cancelEdit()">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="hotel-map"></div>
+
+    <div class="history-section-fixed" style="max-width:1200px; margin:40px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 -2px 10px rgba(0,0,0,0.05); border-top:5px solid #607D8B; text-align:left;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #CFD8DC; padding-bottom:10px; margin-bottom:10px; flex-wrap: wrap; gap: 10px;">
+    
+            <div style="display:flex; align-items:center; gap:15px; flex-grow: 1;">
+                <h3 style="margin:0; color:#546E7A;">📜 Historial</h3>
+                
+                <input type="text" id="search-input" onkeyup="filterHistory()" placeholder="🔍 Buscar por nombre o apellido..." 
+                    style="padding: 8px 12px; border: 1px solid #B0BEC5; border-radius: 20px; outline: none; width: 100%; max-width: 300px; font-size: 0.9em;">
+            </div>
+            
+            <button id="btn-clear-history" onclick="clearHistory()" style="display:none; background:#D32F2F; color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer; font-weight:bold; font-size:0.9em;">
+                🗑️ Cerrar Caja / Vaciar
+            </button>
+        </div>
+        
+        <div class="history-table-container" style="max-height:300px; overflow-y:auto; border:1px solid #eee;">
+            <table class="history-table" style="width:100%; border-collapse:collapse; min-width:800px;">
+                <thead style="position:sticky; top:0; background:#ECEFF1;">
+    <tr style="color:#455A64; text-transform:uppercase; font-size:0.85em;">
+        <th style="padding:10px; text-align:left;">Fecha Cierre</th>
+        <th style="padding:10px; text-align:left;">Hab.</th>
+        <th style="padding:10px; text-align:left;">Cliente</th>
+        <th style="padding:10px; text-align:left;">DNI</th>
+        <th style="padding:10px; text-align:left;">Entrada</th>
+        <th style="padding:10px; text-align:left;">Salida</th>
+        
+        <th class="text-end text-warning">Cocina</th>
+        <th class="text-end text-danger">Extras</th>
+        <th class="text-end text-primary">Noche</th>
+        <th class="text-end" style="color:#D32F2F;">Descuento</th> <th style="padding:10px; text-align:right;">TOTAL</th>
+        <th style="text-align:center;">Ver</th>
+    </tr>
+</thead>
+                <tbody id="history-list">
+                    <tr><td colspan="9" style="text-align:center; padding:20px; color:#999;">Cargando historial...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modal">
+        <div class="modal-content">
+            <h2 style="margin-top:0;">Habitación <span id="modal-room-num" style="color:#2196F3;"></span></h2>
+            <p id="modal-room-desc" style="color:#666; font-weight:bold;"></p>
+            <p style="font-size: 0.9em; margin-bottom: 20px;">🛏️ <span id="modal-room-beds"></span></p>
+
+            <div id="view-booking" class="hidden">
+                <form id="reservation-form">
+                    <label>Cliente:</label> 
+                    <input type="text" id="client" class="full-width" required placeholder="Nombre completo">
+                    
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <div style="flex:1;"><label>DNI:</label><input type="number" id="dni" required></div>
+                        <div style="flex:1;"><label>Teléfono:</label><input type="tel" id="phone" required></div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; align-items:flex-end; margin-top:10px;">
+                        <div style="flex:1;">
+                            <label>Personas (Info):</label>
+                            <input type="number" id="guest-count" value="1" min="1" style="border: 2px solid #2196F3; font-weight:bold;">
+                        </div>
+                        <div class="discount-box">
+                            <label style="cursor:pointer; color:#E65100; font-size:0.8em; margin-bottom:2px;">
+                                <input type="checkbox" id="is-traveler" style="width:auto;"> Es Viajante?
+                            </label>
+                            <input type="number" id="discount-amount" placeholder="Desc. $" style="padding:5px; width:100%;">
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <div style="flex:1;"><label>Entrada</label><input type="date" id="check-in" required></div>
+                        <div style="flex:1;"><label>Salida</label><input type="datetime-local" id="check-out" required></div>
+                    </div>
+                    
+                    <div style="background:#E3F2FD; padding:15px; border-radius:8px; margin-top:15px; text-align:center;">
+                        <small style="color:#555; display:block; margin-bottom:5px;">
+                            Precio Base: <strong>$<span id="night-price">0</span></strong>
+                            <span id="discount-display" style="color:#D32F2F; display:none;"></span>
+                        </small>
+                        <span style="color:#1565C0; font-size:0.9em;">Total Final:</span><br>
+                        <strong style="color:#0D47A1; font-size:1.6em;">$<span id="final-price">0</span></strong>
+                    </div>
+
+                    <button type="submit" class="main-btn" style="background:#2196F3;">Confirmar Reserva</button>
+                </form>
+            </div>
+
+            <div id="view-cancel" class="hidden">
+                <div style="background:#FFF8E1; padding:20px; border-radius:10px; border:1px solid #FFE0B2; text-align:left;">
+                    <div style="border-bottom: 2px dashed #FFCC80; padding-bottom: 10px; margin-bottom: 15px;">
+                        <h3 style="margin:0; color:#E65100;">👤 <span id="info-client"></span></h3>
+                        <p style="margin:5px 0 0 0; color:#555; font-size:0.9em;">
+                            📅 Entrada: <strong id="info-in"></strong> <br>
+                            📅 Salida: <strong id="info-out"></strong>
+                        </p>
+                    </div>
+
+                    <div style="background:white; padding:15px; border-radius:8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <table style="width:100%; font-size:0.95em; border-collapse: collapse;">
+                            <tr style="border-bottom:1px solid #eee;">
+                                <td style="padding:5px 0; color:#555;">Estadía (<span id="detail-nights">0</span> noches)</td>
+                                <td style="text-align:right; font-weight:bold;">$<span id="detail-stay">0</span></td>
+                            </tr>
+                            <tr style="border-bottom:1px solid #eee;" id="row-discount">
+                                <td style="padding:5px 0; color:#D32F2F;">Descuento</td>
+                                <td style="text-align:right; font-weight:bold; color:#D32F2F;">-$<span id="detail-discount">0</span></td>
+                            </tr>
+                            <tr>
+                                <td style="padding:15px 0 5px 0; color:#E65100; font-weight:bold;">🍽️ Gastos Cocina</td>
+                                <td style="padding:15px 0 5px 0; text-align:right;">
+                                    <input type="number" id="dining-cost" placeholder="0" value="0" 
+                                           style="width:80px; text-align:right; border:1px solid #FFCC80; border-radius:4px; padding:4px; font-weight:bold; color:#E65100;">
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div style="margin-top:10px; border-top:1px dashed #ccc; padding-top:10px;">
+                            <label style="font-size:0.9em; color:#555; font-weight:bold;">🏨 Gastos Hotel / Extras:</label>
+                            
+                            <div style="display:flex; gap:5px; margin-top:5px;">
+                                <input type="text" id="extra-desc" placeholder="Concepto (ej: Lavandería)" 
+                                    style="flex:2; padding:5px; border:1px solid #ccc; border-radius:4px;">
+                                
+                                <input type="number" id="extra-amount" placeholder="$" 
+                                    style="flex:1; padding:5px; border:1px solid #ccc; border-radius:4px;">
+                                
+                                <button onclick="agregarGastoAdicional()" 
+                                        style="background:#4CAF50; color:white; border:none; border-radius:4px; cursor:pointer; padding:0 12px; font-weight:bold;">
+                                    +
+                                </button>
+                            </div>
+
+                            <ul id="lista-extras" style="list-style:none; padding:0; margin:10px 0 0 0; font-size:0.9em;"></ul>
+                        </div>
+                        </div>
+
+                    <div style="margin-top:20px; text-align:right; border-top: 2px solid #E65100; padding-top: 10px;">
+                        <span style="color:#555; font-size:0.9em;">TOTAL A PAGAR:</span><br>
+                        <strong style="color:#BF360C; font-size:2.2em; line-height:1;">$<span id="info-total">0</span></strong>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:15px;">
+                    <button onclick="updateExpenses()" class="main-btn" style="background:#FF9800; flex:1;">Guardar Gastos</button>
+                    <button onclick="cancelReservation()" class="main-btn" style="background:#D32F2F; flex:1;">Checkout / Liberar</button>
+                </div>
+            </div>
+            
+            <button onclick="closeModal()" class="main-btn" style="background:#9E9E9E; margin-top:10px;">Cerrar</button>
+        </div>
+    </div>
+
+    <div id="modalResumen" class="modal" style="display:none; align-items:center; justify-content:center;">
+    <div class="modal-content" style="max-width:400px; border-top: 5px solid #2196F3;">
+        <div style="text-align:center; margin-bottom:20px;">
+            <h2 style="margin:0; color:#1565C0;">🧾 Resumen de Caja</h2>
+            <small style="color:#777;" id="res-fecha">Fecha</small>
+        </div>
+
+        <div style="background:#F5F5F5; padding:15px; border-radius:8px;">
+            <p style="margin:5px 0;"><strong>Habitación:</strong> <span id="res-hab"></span></p>
+            <p style="margin:5px 0;"><strong>Cliente:</strong> <span id="res-cliente"></span></p>
+            <p style="margin:5px 0;"><strong>DNI:</strong> <span id="res-dni"></span></p>
+            <hr style="border:1px dashed #ccc;">
+            <p style="margin:5px 0; font-size:0.9em;">📅 Entrada: <span id="res-in"></span></p>
+            <p style="margin:5px 0; font-size:0.9em;">📅 Salida: <span id="res-out"></span></p>
+        </div>
+
+        <table style="width:100%; margin-top:15px; font-size:1.1em;">
+            <tr>
+                <td style="color:#1976D2;">Hospedaje:</td>
+                <td style="text-align:right; font-weight:bold;">$<span id="res-noche">0</span></td>
+            </tr>
+            <tr>
+                <td style="color:#E65100;">Gastos Cocina:</td>
+                <td style="text-align:right; font-weight:bold;">$<span id="res-cocina">0</span></td>
+            </tr>
+            <tr>
+                <td style="color:#F57C00;">Gastos Extras:</td>
+                <td style="text-align:right; font-weight:bold;">$<span id="res-extras">0</span></td>
+            </tr>
+            <tr style="color:#D32F2F; font-size:0.9em;">
+                <td>Descuento:</td>
+                <td style="text-align:right;">-$<span id="res-desc">0</span></td>
+            </tr>
+        </table>
+
+        <div style="margin-top:20px; text-align:center; background:#E3F2FD; padding:10px; border-radius:5px;">
+            <span style="color:#555;">TOTAL COBRADO</span><br>
+            <strong style="font-size:1.8em; color:#0D47A1;">$<span id="res-total">0</span></strong>
+        </div>
+
+        <button onclick="document.getElementById('modalResumen').style.display='none'" 
+                class="main-btn" style="background:#555; margin-top:15px; width:100%;">Cerrar</button>
+    </div>
+</div>
+
+
+
+    <div id="full-screen-loader">
+        <div class="spinner"></div>
+        <p style="color:white; margin-top:10px; font-weight:bold;">Cargando...</p>
+    </div>
+
+
+
+    <script src="javascript.js"></script>
+</body>
+</html>

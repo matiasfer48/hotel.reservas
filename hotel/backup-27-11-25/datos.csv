@@ -1,0 +1,13 @@
+numero,tipo,precio,estado,camas,cliente,dni,telefono,entrada,salida
+2,Doble,45000,available,1,,,,,
+10,Familiar,9000,available,1 cama matrimoñial + 1 cama simple,,,,,
+11,Doble,40,available,1 matrimonial,,,,,
+23,Cuadruple,20000,available,1 cama matrimoñial + 2 camas ,,,,,
+101,Simple,5000,available,1,,,,,
+102,Simple,5000,available,1,,,,,
+103,Doble,8000,available,2,,,,,
+104,Doble,8000,available,2,,,,,
+150,Quintuple,20000,available,1 cama matrimonial + 3 camas simples ,,,,,
+201,Suite,15000,occupied,1 King,dads (1p),20096750,3438-455376,2025-11-27,2025-11-28
+202,Suite,15000,available,1 King,,,,,
+301,Familiar,12000,available,3,,,,,

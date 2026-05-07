@@ -1,0 +1,6 @@
+numero,tipo,precio,estado,camas,cliente,dni,telefono,entrada,salida,gastos
+1,Simple,20000,available,1 cama simple,,,,,,0
+2,Doble,30000,available,2 camas simples,,,,,,0
+5,Simple,9,available,1 matrimonial + 1 cama simple,,,,,,0
+12,Simple,9,available,1 matrimonial + 1 cama simple,,,,,,0
+20,Simple,9,available,1 matrimonial + 1 cama simple,,,,,,0

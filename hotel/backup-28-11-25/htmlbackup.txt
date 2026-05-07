@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Manager - Edición Full</title>
+    <link rel="stylesheet"href="style.css"></link>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>🏨 Gestión Hotelera</h1>
+            <small id="last-update" style="color:#666;">Sincronizado</small>
+        </div>
+        
+        <label class="admin-switch">
+            <input type="checkbox" id="admin-mode-check" class="switch-input" onchange="toggleAdminMode()">
+            🛠️ Modo Admin
+        </label>
+    </header>
+
+    <div id="admin-panel">
+        <h3 id="form-title" style="margin-top:0; color:#1565C0;">Agregar Nueva Habitación</h3>
+        <div class="admin-form-row">
+            <input type="hidden" id="original-num-edit"> <div>
+                <small>Número</small><br>
+                <input type="number" id="room-num" placeholder="Ej: 101">
+            </div>
+            <div>
+                <small>Tipo</small><br>
+                <select id="room-type">
+                    <option value="Simple">Simple</option>
+                    <option value="Doble">Doble</option>
+                    <option value="Suite">Suite</option>
+                    <option value="Familiar">Familiar</option>
+                </select>
+            </div>
+            <div>
+                <small>Precio</small><br>
+                <input type="number" id="room-price" placeholder="$">
+            </div>
+            <div>
+                <small>Camas</small><br>
+                <input type="text" id="room-beds" placeholder="Ej: 2 King">
+            </div>
+
+            <button onclick="createRoom()" id="btn-create" class="btn-create">➕ Crear</button>
+            <button onclick="saveEditRoom()" id="btn-update" class="btn-update">💾 Guardar Cambios</button>
+            <button onclick="cancelEdit()" id="btn-cancel" class="btn-cancel-edit">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="hotel-map"></div>
+    <div id="loading-indicator">🔄 Guardando...</div>
+
+    <div id="modal">
+        <div class="modal-content">
+            <h2 style="margin-top:0;">Habitación <span id="modal-room-num"></span></h2>
+            <p id="modal-room-desc"></p>
+
+            <div id="view-booking" class="hidden">
+                <form id="reservation-form">
+                    <label>Cliente:</label> <input type="text" id="client" required>
+                    <div style="display:flex; gap:10px;">
+                        <div style="flex:1;"><label>DNI:</label><input type="number" id="dni" required></div>
+                        <div style="flex:1;"><label>Teléfono:</label><input type="tel" id="phone" required></div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <div style="flex:1;"><label>Entrada:</label><input type="date" id="check-in" required></div>
+                        <div style="flex:1;"><label>Salida:</label><input type="date" id="check-out" required></div>
+                    </div>
+                    <p style="text-align:center; font-weight:bold; color:#1565C0;">Total: $<span id="final-price">0</span></p>
+                    <button type="submit" class="action-btn btn-confirm">Confirmar Reserva</button>
+                </form>
+            </div>
+
+            <div id="view-cancel" class="hidden">
+                <div style="background:#fff3e0; padding:10px; border-radius:5px;">
+                    <strong>Huésped:</strong> <span id="info-client"></span><br>
+                    <strong>DNI:</strong> <span id="info-dni"></span> | <strong>Tel:</strong> <span id="info-phone"></span><br>
+                    <strong>Fechas:</strong> <span id="info-in"></span> al <span id="info-out"></span>
+                </div>
+                <button onclick="cancelReservation()" class="action-btn btn-cancel-res">Cancelar Reserva</button>
+            </div>
+            <button class="action-btn btn-close" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+    <script  src="javascript.js"> </script>
+ 
+</body>
+</html>

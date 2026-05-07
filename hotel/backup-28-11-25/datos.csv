@@ -1,0 +1,7 @@
+numero,tipo,precio,estado,camas,cliente,dni,telefono,entrada,salida
+1,Triple,55000,occupied,3 CAMAS,Fernadno (1p),1,1,2025-11-28,2025-11-29
+2,Doble,45000,available,1 MATRIMONIAL,,,,,
+3,Doble,45000,available,1 MATRIMONIAL,,,,,
+4,Doble,45000,available,1 MATRIMONIAL,,,,,
+5,Triple,55000,available,1 MATRIMONIAL + 1 CAMA,,,,,
+6,Doble,45000,available,1 MATRIMONIAL,,,,,
